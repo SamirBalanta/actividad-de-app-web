@@ -1,190 +1,143 @@
-
 import React, { useState } from 'react';
+import { Container, Card, Stack, Form, Button } from 'react-bootstrap';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
-function calculadora () {
-  // Estados para manejar la funcionalidad
-  const [operacion, setOperacion] = useState('');
+export default function Calculadora() {
+  const [operation, setOperation] = useState('');
   const [num1, setNum1] = useState('');
   const [num2, setNum2] = useState('');
   const [resultado, setResultado] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // Aquí puedes agregar la lógica de cálculo
-    console.log('Operación:', operacion, 'Números:', num1, num2);
+  const operations = [
+    'Suma',
+    'Resta',
+    'Multiplicación',
+    'División',
+    'Seno',
+    'Coseno',
+    'Tangente'
+  ];
+
+  const calcular = () => {
+    const a = parseFloat(num1);
+    const b = parseFloat(num2);
+    let res = '';
+
+    switch (operation) {
+      case 'suma':
+        res = a + b;
+        break;
+      case 'resta':
+        res = a - b;
+        break;
+      case 'multiplicación':
+        res = a * b;
+        break;
+      case 'división':
+        res = b !== 0 ? a / b : 'Error (división por 0)';
+        break;
+      case 'seno':
+        res = Math.sin(a);
+        break;
+      case 'coseno':
+        res = Math.cos(a);
+        break;
+      case 'tangente':
+        res = Math.tan(a);
+        break;
+      default:
+        res = 'Seleccione una operación';
+    }
+
+    setResultado(res);
   };
 
   return (
-    <div className="container-fluid min-vh-100 bg-light d-flex align-items-center justify-content-center">
-      <div className="row justify-content-center w-100">
-        <div className="col-12 col-md-8 col-lg-6 col-xl-5">
-          <div className="bg-white rounded p-4">
-            <h1 className="mb-4 fw-normal" style={{fontSize: '2.5rem', color: '#333'}}>Calculadora</h1>
-              
-              <div>
-                <div className="mb-4">
-                  <div className="d-flex justify-content-between align-items-center mb-3 py-2">
-                    <label className="form-check-label" htmlFor="suma" style={{fontSize: '1.1rem', color: '#333'}}>
-                      Suma
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="suma"
-                      value="suma"
-                      checked={operacion === 'suma'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                  
-                  <div className="d-flex justify-content-between align-items-center mb-3 py-2">
-                    <label className="form-check-label" htmlFor="resta" style={{fontSize: '1.1rem', color: '#333'}}>
-                      Resta
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="resta"
-                      value="resta"
-                      checked={operacion === 'resta'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                  
-                  <div className="d-flex justify-content-between align-items-center mb-3 py-2">
-                    <label className="form-check-label" htmlFor="multiplicacion" style={{fontSize: '1.1rem', color: '#333'}}>
-                      Multiplicación
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="multiplicacion"
-                      value="multiplicacion"
-                      checked={operacion === 'multiplicacion'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                  
-                  <div className="d-flex justify-content-between align-items-center mb-3 py-2">
-                    <label className="form-check-label" htmlFor="division" style={{fontSize: '1.1rem', color: '#333'}}>
-                      División
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="division"
-                      value="division"
-                      checked={operacion === 'division'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                  
-                  <div className="d-flex justify-content-between align-items-center mb-3 py-2">
-                    <label className="form-check-label" htmlFor="seno" style={{fontSize: '1.1rem', color: '#333'}}>
-                      Seno
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="seno"
-                      value="seno"
-                      checked={operacion === 'seno'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                  
-                  <div className="d-flex justify-content-between align-items-center mb-3 py-2">
-                    <label className="form-check-label" htmlFor="coseno" style={{fontSize: '1.1rem', color: '#333'}}>
-                      Coseno
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="coseno"
-                      value="coseno"
-                      checked={operacion === 'coseno'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                  
-                  <div className="d-flex justify-content-between align-items-center mb-4 py-2">
-                    <label className="form-check-label" htmlFor="tangente" style={{fontSize: '1.1rem', color: '#333'}}>
-                      Tangente
-                    </label>
-                    <input
-                      className="form-check-input"
-                      type="radio"
-                      name="operacion"
-                      id="tangente"
-                      value="tangente"
-                      checked={operacion === 'tangente'}
-                      onChange={(e) => setOperacion(e.target.value)}
-                      style={{width: '20px', height: '20px'}}
-                    />
-                  </div>
-                </div>
+    <div style={{ backgroundColor: '#e9ecef', minHeight: '100vh', padding: '2rem 0' }}>
+      <Container style={{ maxWidth: '500px' }}>
+        <Card className="shadow-lg border-0" style={{ backgroundColor: '#f8f9fa' }}>
+          
+          <Card.Header 
+            className="text-center py-4 bg-primary text-white"
+            style={{ borderRadius: '0.5rem 0.5rem 0 0' }}
+          >
+            <h3 className="mb-0 fw-bold">Calculadora</h3>
+          </Card.Header>
 
-                <div className="mb-4">
-                  <input
+          <Card.Body className="p-4">
+            <Stack gap={4}>
+              
+              {/* Radio buttons para operaciones */}
+              <Stack gap={3}>
+                {operations.map((op, index) => (
+                  <div key={index} className="d-flex justify-content-between align-items-center">
+                    <Form.Label className="fw-semibold text-dark mb-0" style={{ fontSize: '1.1rem' }}>
+                      {op}
+                    </Form.Label>
+                    <Form.Check
+                      type="radio"
+                      name="operation"
+                      value={op.toLowerCase()}
+                      onChange={(e) => setOperation(e.target.value)}
+                      checked={operation === op.toLowerCase()}
+                    />
+                  </div>
+                ))}
+              </Stack>
+
+              {/* Campos de entrada */}
+              <Stack gap={3}>
+                <Form.Group>
+                  <Form.Control
                     type="number"
-                    className="form-control py-3"
                     placeholder="Primer número"
                     value={num1}
                     onChange={(e) => setNum1(e.target.value)}
-                    style={{fontSize: '1.1rem', backgroundColor: '#f8f9fa', border: '2px solid #dee2e6', borderRadius: '8px'}}
+                    className="py-3"
                   />
-                </div>
+                </Form.Group>
 
-                <div className="mb-4">
-                  <input
-                    type="number"
-                    className="form-control py-3"
-                    placeholder="Segundo número"
-                    value={num2}
-                    onChange={(e) => setNum2(e.target.value)}
-                    style={{fontSize: '1.1rem', backgroundColor: '#f8f9fa', border: '2px solid #dee2e6', borderRadius: '8px'}}
-                  />
-                </div>
+                {/* Para trigonometría solo usa num1 */}
+                {operation !== 'seno' && operation !== 'coseno' && operation !== 'tangente' && (
+                  <Form.Group>
+                    <Form.Control
+                      type="number"
+                      placeholder="Segundo número"
+                      value={num2}
+                      onChange={(e) => setNum2(e.target.value)}
+                      className="py-3"
+                    />
+                  </Form.Group>
+                )}
 
-                <div className="mb-4">
-                  <input
+                <Form.Group>
+                  <Form.Control
                     type="text"
-                    className="form-control py-3"
                     placeholder="Resultado"
-                    value={resultado}
                     readOnly
-                    style={{fontSize: '1.1rem', backgroundColor: '#f8f9fa', border: '2px solid #e6e4deff', borderRadius: '8px'}}
+                    value={resultado}
+                    className="py-3"
+                    style={{ backgroundColor: '#f8f9fa', color: '#6c757d' }}
                   />
-                </div>
+                </Form.Group>
+              </Stack>
 
-                <div className="d-grid">
-                  <button
-                    type="button"
-                    className="btn btn-primary py-3"
-                    onClick={handleSubmit}
-                    style={{fontSize: '1.2rem', fontWeight: '500', borderRadius: '25px', backgroundColor: '#0d6efd'}}
-                  >
-                    Operar
-                  </button>
-                </div>
+              {/* Botón */}
+              <div className="text-center pt-3">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="px-5 py-3 fw-semibold"
+                  onClick={calcular}
+                >
+                  Operar
+                </Button>
               </div>
-          </div>
-        </div>
-      </div>
+
+            </Stack>
+          </Card.Body>
+        </Card>
+      </Container>
     </div>
   );
 }
-
-export default calculadora ;
